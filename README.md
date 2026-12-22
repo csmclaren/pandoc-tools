@@ -1,6 +1,6 @@
 # Pandoc Tools
 
-This project is a set of reusable `.css` files, [Lua](https://www.lua.org) filters, and templates, supporting an opinionated, [Pandoc](https://pandoc.org)-based documentation pipeline. It is intended for use as a build tool dependency or Git submodule in projects with more extensive or structured documentation requirements.
+This project is a stylesheet, [Lua](https://www.lua.org) filters, and templates, supporting an opinionated, [Pandoc](https://pandoc.org)-based documentation pipeline. It is intended for use as a build tool dependency in projects with more extensive or structured documentation requirements.
 
 ## Author and copyright
 
