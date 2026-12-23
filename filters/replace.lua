@@ -155,9 +155,8 @@ function Pandoc(doc)
   local _cache, _miss = {}, {}
   local function resolver(key)
     local v = _cache[key]
-    if v ~= nil then
-      return (v == _miss) and nil or v
-    end
+    if v == _miss then return nil end
+    if v ~= nil then return v end
     v = resolve_key(meta, key)
     _cache[key] = (v == nil) and _miss or v
     return v
