@@ -1,0 +1,9 @@
+{
+  "diagnostics.globals": ["FORMAT", "pandoc"],
+  "diagnostics.neededFileStatus": { "codestyle-check": "Any" },
+  "format.defaultConfig": {
+    "indent_size": "2",
+    "space_around_table_field_list": "false",
+    "space_before_function_call_single_arg": "none"
+  }
+}
