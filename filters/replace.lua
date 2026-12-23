@@ -57,7 +57,6 @@ function Str(elem)
   return elem
 end
 
--- Ensure Meta is called before the others.
 return {
   {Meta = Meta},
   {Code = Code, CodeBlock = CodeBlock, Image = Image, Link = Link, Str = Str}

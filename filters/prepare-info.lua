@@ -1,3 +1,5 @@
+local stringify = pandoc.utils.stringify
+
 function Link(elem)
   if not elem.target:match("^#") and not elem.target:match("^%a[%w+.-]*:") then
     return elem.content
@@ -5,15 +7,15 @@ function Link(elem)
 end
 
 function Pandoc(doc)
-  local blocks = {}
+  local blocks = pandoc.List{}
 
   for _, block in ipairs(doc.blocks) do
-    if block.t == "Para" and #block.c == 1 and block.c[1].t == "Str" and block.c[1].text == "{{TOC}}" then
+    if block.t == "Para" and stringify(block) == "{{TOC}}" then
       if #blocks > 0 and blocks[#blocks].t == "Header" then
-        table.remove(blocks)
+        blocks:remove()
       end
     else
-      table.insert(blocks, block)
+      blocks:insert(block)
     end
   end
 

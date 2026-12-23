@@ -1,73 +1,58 @@
-local exclude_pattern = nil
-local excluded_level = nil
-local path = {}
+local stringify = pandoc.utils.stringify
+
+local exclude_pattern
+local excluded_level
 local root = pandoc.BulletList{}
+local path = pandoc.List{root}
 
 function Meta(meta)
   if meta.filter_toc_exclude_pattern then
-    exclude_pattern = pandoc.utils.stringify(meta.filter_toc_exclude_pattern)
+    exclude_pattern = stringify(meta.filter_toc_exclude_pattern)
   end
-  return meta
 end
 
 function Header(elem)
-  local id = elem.identifier
-  local level = elem.level
-
-  if level == 1 then
+  if elem.level == 1 then
     excluded_level = nil
     return nil
   end
 
-  if excluded_level and level > excluded_level then
+  if excluded_level and elem.level > excluded_level then
     return nil
   end
 
   excluded_level = nil
 
-  if exclude_pattern and string.match(id, exclude_pattern) then
-    excluded_level = level
+  if exclude_pattern and elem.identifier:match(exclude_pattern) then
+    excluded_level = elem.level
     return nil
   end
 
-  level = level - 1
+  local depth = elem.level - 1
 
-  while level < #path + 1 do
-    table.remove(path)
+  while #path > depth do
+    path:remove()
   end
 
-  local text = pandoc.utils.stringify(elem.content)
-  local item = {pandoc.Link(text, "#" .. id), pandoc.BulletList{}}
-
-  if level == #path + 1 then
-    if #path >= 1 then
-      table.insert(path[#path][2].content, item)
-    else
-      table.insert(root.content, item)
-    end
-    table.insert(path, item)
-  else
-    -- Ignore headers that descend too quickly
-    -- (i.e., by more than one level deeper than the parent);
-    -- otherwise, we would need to insert anonymous scaffolding nodes to support them.
+  if #path < depth then
+    return nil
   end
 
-  return nil
+  local link = pandoc.Link(stringify(elem), "#" .. elem.identifier)
+  local children = pandoc.BulletList{}
+
+  path[#path].content:insert({link, children})
+  path:insert(children)
 end
 
-function Pandoc(doc)
-  for i, block in ipairs(doc.blocks) do
-    if block.t == "Para" and #block.c == 1 and block.c[1].t == "Str" and block.c[1].text == "{{TOC}}" then
-      doc.blocks[i] = root
-    end
+function Para(elem)
+  if stringify(elem) == "{{TOC}}" then
+    return root
   end
-
-  return doc
 end
 
--- Ensure Meta is called before Header.
 return {
   {Meta = Meta},
   {Header = Header},
-  {Pandoc = Pandoc}
+  {Para = Para}
 }
