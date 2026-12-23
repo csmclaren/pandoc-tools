@@ -1,4 +1,5 @@
 local exclude_pattern = nil
+local excluded_level = nil
 local path = {}
 local root = pandoc.BulletList{}
 
@@ -11,14 +12,21 @@ end
 
 function Header(elem)
   local id = elem.identifier
-
-  if exclude_pattern and string.match(id, exclude_pattern) then
-    return nil
-  end
-
   local level = elem.level
 
   if level == 1 then
+    excluded_level = nil
+    return nil
+  end
+
+  if excluded_level and level > excluded_level then
+    return nil
+  end
+
+  excluded_level = nil
+
+  if exclude_pattern and string.match(id, exclude_pattern) then
+    excluded_level = level
     return nil
   end
 
