@@ -37,11 +37,6 @@ function Header(elem)
   end
 
   local text = pandoc.utils.stringify(elem.content)
-  -- Strip non-ASCII
-  text = text:gsub("[^\x00-\x7F]", "")
-  -- Trim whitespace
-  text = text:match("^%s*(.-)%s*$")
-
   local item = {pandoc.Link(text, "#" .. id), pandoc.BulletList{}}
 
   if level == #path + 1 then
