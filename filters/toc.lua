@@ -6,8 +6,10 @@ local root = pandoc.BulletList{}
 local path = pandoc.List{root}
 
 function Meta(meta)
-  if meta.filter_toc_exclude_pattern then
-    exclude_pattern = stringify(meta.filter_toc_exclude_pattern)
+  local options = meta.filter_toc or {}
+
+  if options.exclude_pattern then
+    exclude_pattern = stringify(options.exclude_pattern)
   end
 end
 
