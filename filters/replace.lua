@@ -40,6 +40,12 @@ function CodeBlock(elem)
   return elem
 end
 
+function Image(elem)
+  elem.src = replace(elem.src)
+  elem.title = replace(elem.title)
+  return elem
+end
+
 function Link(elem)
   elem.target = replace(elem.target)
   elem.title = replace(elem.title)
@@ -54,5 +60,5 @@ end
 -- Ensure Meta is called before the others.
 return {
   {Meta = Meta},
-  {Code = Code, CodeBlock = CodeBlock, Link = Link, Str = Str}
+  {Code = Code, CodeBlock = CodeBlock, Image = Image, Link = Link, Str = Str}
 }
